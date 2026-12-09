@@ -1,0 +1,285 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #0f1117;
+  color: #f1f5f9;
+  min-height: 100vh;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* --- الآلة الحاسبة (التمويه) --- */
+#calc-screen {
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #1e2230, #0f1117);
+  padding: 20px;
+}
+
+.calculator {
+  width: 100%;
+  max-width: 340px;
+  background: #181b24;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  border: 1px solid #2a2f3d;
+}
+
+.calc-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+.calc-title {
+  margin-left: auto;
+  font-size: 12px;
+  color: #64748b;
+}
+
+#calc-display {
+  width: 100%;
+  height: 70px;
+  background: #11131a;
+  border: none;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 32px;
+  text-align: right;
+  padding: 0 16px;
+  margin-bottom: 16px;
+  outline: none;
+}
+
+.calc-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn {
+  height: 56px;
+  border: none;
+  border-radius: 14px;
+  background: #232734;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.btn:hover { background: #2e3446; }
+.btn:active { transform: scale(0.95); }
+.btn.fn { background: #2c3142; color: #94a3b8; }
+.btn.op { background: #3b2d54; color: #c084fc; }
+.btn.eq { background: #7c3aed; color: #fff; }
+.btn.zero { grid-column: span 2; }
+
+.hint-text {
+  text-align: center;
+  font-size: 11px;
+  color: #475569;
+  margin-top: 14px;
+}
+
+/* --- الخزنة السرية --- */
+#vault-screen {
+  flex-direction: column;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.vault-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #262b38;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lock-icon {
+  font-size: 30px;
+  background: #241b35;
+  padding: 10px;
+  border-radius: 14px;
+}
+
+.brand h1 { font-size: 22px; color: #e2e8f0; }
+.brand small { color: #94a3b8; }
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.btn-primary { background: #8b5cf6; color: #fff; }
+.btn-primary:hover { background: #7c3aed; }
+
+.btn-secondary { background: #1e2433; color: #cbd5e1; border: 1px solid #334155; }
+.btn-secondary:hover { background: #283044; }
+
+.btn-panic { background: #ef4444; color: #fff; }
+.btn-panic:hover { background: #dc2626; }
+
+/* صندوق الرفع */
+.upload-box {
+  background: #161a24;
+  border: 1px dashed #3b4254;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 24px 0;
+}
+
+.upload-box h3 {
+  margin-bottom: 14px;
+  font-size: 16px;
+  color: #c4b5fd;
+}
+
+.upload-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.upload-controls input[type="file"],
+.upload-controls input[type="text"] {
+  flex: 1;
+  min-width: 200px;
+  background: #0f1117;
+  border: 1px solid #2d3343;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  outline: none;
+}
+
+/* المعرض */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #64748b;
+  background: #141720;
+  border-radius: 16px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.photo-card {
+  background: #181c27;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #262c3a;
+  transition: transform 0.2s;
+}
+
+.photo-card:hover { transform: translateY(-4px); }
+
+.photo-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.photo-info {
+  padding: 12px;
+}
+
+.photo-info p {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #e2e8f0;
+}
+
+.photo-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.delete-btn {
+  background: transparent;
+  color: #f87171;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal.open { display: flex; }
+
+.modal-content {
+  background: #181c27;
+  padding: 20px;
+  border-radius: 18px;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+.modal-content img {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.modal-content p { margin-bottom: 6px; font-size: 16px; }
+.modal-content small { display: block; color: #94a3b8; margin-bottom: 14px; }
