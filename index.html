@@ -11,6 +11,109 @@
 
   <!-- ١. واجهة التمويه: آلة حاسبة حقيقية -->
   <div id="calc-screen" class="screen active">
+    <div class="calculator-shell">
+      <div class="world-message">
+        <span class="world-heart" aria-hidden="true">♥</span>
+        <p>Our Little World</p>
+        <small>Every moment with you is a beautiful memory</small>
+      </div>
+      <div class="calculator">
+      <div class="calc-header">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="calc-title">Standard</span>
+      </div>
+      <input type="text" id="calc-display" readonly="" value="0" dir="ltr">
+      <div class="calc-buttons" dir="ltr">
+        <button class="btn fn" onclick="clearCalc()">C</button>
+        <button class="btn fn" onclick="deleteLast()">⌫</button>
+        <button class="btn fn" onclick="appendCalc('%')">%</button>
+        <button class="btn op" onclick="appendCalc('/')">÷</button>
+
+        <button class="btn" onclick="appendCalc('7')">7</button>
+        <button class="btn" onclick="appendCalc('8')">8</button>
+        <button class="btn" onclick="appendCalc('9')">9</button>
+        <button class="btn op" onclick="appendCalc('*')">×</button>
+
+        <button class="btn" onclick="appendCalc('4')">4</button>
+        <button class="btn" onclick="appendCalc('5')">5</button>
+        <button class="btn" onclick="appendCalc('6')">6</button>
+        <button class="btn op" onclick="appendCalc('-')">−</button>
+
+        <button class="btn" onclick="appendCalc('1')">1</button>
+        <button class="btn" onclick="appendCalc('2')">2</button>
+        <button class="btn" onclick="appendCalc('3')">3</button>
+        <button class="btn op" onclick="appendCalc('+')">+</button>
+
+        <button class="btn zero" onclick="appendCalc('0')">0</button>
+        <button class="btn" onclick="appendCalc('.')">.</button>
+        <button class="btn eq" onclick="calculate()">=</button>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ٢. واجهة الخزنة السرية -->
+  <div id="vault-screen" class="screen">
+    <header class="vault-header">
+      <div class="brand">
+        <span class="lock-icon">🔐</span>
+        <div>
+          <h1>Our Secret Vault</h1>
+          <small>كل الصور مشفرة بتقنية AES-256</small>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary" onclick="changePin()">تغيير الكود</button>
+        <button class="btn-panic" onclick="lockVault()">قفل سريع (ESC)</button>
+      </div>
+    </header>
+
+    <!-- إضافة ذكرى جديدة -->
+    <section class="upload-box">
+      <h3>+ إضافة صورة / ذكرى سرية</h3>
+      <div class="upload-controls">
+        <input type="file" id="image-input" accept="image/*">
+        <input type="text" id="caption-input" placeholder="اكتب ذكرى أو رسالة سرية مع الصورة...">
+        <button class="btn-primary" onclick="saveEncryptedPhoto()">تشفير وحفظ 🔒</button>
+      </div>
+    </section>
+
+    <!-- معرض الذكريات -->
+    <section class="gallery-section">
+      <div id="empty-state" class="empty-state">
+        الخزنة لسه فاضية.. ارفع أول صورة سرية ليكم ❤️
+      </div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+  </div>
+
+  <!-- نافذة عرض الصورة بالحجم الكامل -->
+  <div id="modal" class="modal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <img id="modal-img" src="" alt="Secret Memory">
+      <p id="modal-caption"></p>
+      <small id="modal-date"></small>
+      <button class="btn-panic" onclick="closeModal()">إغلاق</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+
+</body></html><!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- مكتبة التشفير AES -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+
+  <!-- ١. واجهة التمويه: آلة حاسبة حقيقية -->
+  <div id="calc-screen" class="screen active">
     <div class="calculator">
       <div class="calc-header">
         <span class="dot red"></span>
